@@ -1,7 +1,7 @@
 {
-  "updated": "2026-11-24T15:37:02.030Z",
-  "calls": 701,
-  "spentUsd": 0.690717,
+  "updated": "2026-11-30T14:42:08.248Z",
+  "calls": 703,
+  "spentUsd": 0.710717,
   "kinds": [
     {
       "what": "muse-ember-1.0 · ping",
@@ -10,8 +10,8 @@
     },
     {
       "what": "muse-image-1.0 · art",
-      "calls": 58,
-      "costUsd": 0.58
+      "calls": 60,
+      "costUsd": 0.6
     },
     {
       "what": "muse-ember-1.0 · mind",
