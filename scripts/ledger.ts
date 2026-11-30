@@ -56,7 +56,7 @@ if (process.argv.includes("--export")) {
     `**Spent: $${total.toFixed(4)} of the $10.00 of credits** (our own hard cap is $8.00).`,
     "",
     "- Development calls ran from the build machine; each has a receipt in the ledger, listed below. The exact prompt and reply of every live development thought is in [prompts-dev.jsonl](prompts-dev.jsonl).",
-    `- Live-site thoughts are paid from a shared pool kept in Redis; every one is in [usage-live.csv](usage-live.csv) (${rows.length} rows, the same rows the public [receipts page](${BASE}/receipts) shows). The pool totals above come from the pool's own counters.`,
+    `- Live-site thoughts are paid from a shared pool kept in Redis; every one is in [usage-live.csv](usage-live.csv) (${rows.length} rows, the same rows the public [receipts page](${BASE}/receipts) shows). The pool totals above come from the pool's own counters, which the cap checks; the rows themselves add up to $${rows.reduce((a, r) => a + r.costUsd, 0).toFixed(6)}, and the trace reports the higher of the two.`,
     "- Music: Muse Ember wrote three scores as text. Art: Muse Image painted every illustration (two variants each).",
     "",
     "## Development calls",

@@ -1,6 +1,28 @@
 # Usage trace
 
-Every live call to a Meta model during the hackathon, from the app's own receipt ledger. Total: **$0.6907** in 701 calls.
+Every call to a Meta model during the hackathon (Nov 23 – Dec 2, 2026), from the app's own receipts. Exported 2026-11-30 15:08 UTC.
+
+Every call is priced before it is sent and refused if it could pass the cap; then its real token counts and cost are recorded. Prices: Muse Ember $0.10 per 1M input tokens, $0.004 per 1M cached input, $0.50 per 1M output (reasoning bills as output); Muse Image $0.01 per image.
+
+## Totals
+
+| Where | Calls | Input tokens | Cached | Output tokens | Reasoning | Images | Cost (US$) |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Development · muse-ember-1.0 · ping | 2 | 56 | 0 | 72 |  | 0 | 0.000042 |
+| Development · muse-image-1.0 · art | 60 | 0 | 0 | 0 |  | 60 | 0.600000 |
+| Development · muse-ember-1.0 · mind | 638 | 625319 | 324016 | 137643 |  | 0 | 0.100248 |
+| Development · muse-ember-1.0 · music | 3 | 4526 | 2792 | 20485 |  | 0 | 0.010427 |
+| Live site · public pool (25 rounds) | 2022 | 1947033 | 1018824 | 464277 | 320245 | 0 | 0.329504 |
+| Live site · judges' pool (0 rounds) | 0 | 0 | 0 | 0 | 0 | 0 | 0.000000 |
+| **All** | **2725** |  |  |  |  |  | **1.040221** |
+
+**Spent: $1.0402 of the $10.00 of credits** (our own hard cap is $8.00).
+
+- Development calls ran from the build machine; each has a receipt in the ledger, listed below. The exact prompt and reply of every live development thought is in [prompts-dev.jsonl](prompts-dev.jsonl).
+- Live-site thoughts are paid from a shared pool kept in Redis; every one is in [usage-live.csv](usage-live.csv) (2022 rows, the same rows the public [receipts page](https://the-bots-must-be-crazy.vercel.app/receipts) shows). The pool totals above come from the pool's own counters, which the cap checks; the rows themselves add up to $0.329035, and the trace reports the higher of the two.
+- Music: Muse Ember wrote three scores as text. Art: Muse Image painted every illustration (two variants each).
+
+## Development calls
 
 | When (UTC) | Model | Purpose | Input tokens | Cached | Output tokens | Reasoning | Images | Cost (US$) |
 |---|---|---|---:|---:|---:|---:|---:|---:|
@@ -705,3 +727,5 @@ Every live call to a Meta model during the hackathon, from the app's own receipt
 | 2026-11-24 15:33:43 | muse-ember-1.0 | music:music-box | 1505 | 0 | 7836 | 5479 | 0 | 0.004069 |
 | 2026-11-24 15:33:54 | muse-ember-1.0 | music:chiptune | 1511 | 1396 | 5984 | 4214 | 0 | 0.003009 |
 | 2026-11-24 15:34:07 | muse-ember-1.0 | music:folk | 1510 | 1396 | 6665 | 4531 | 0 | 0.003349 |
+| 2026-11-30 14:01:47 | muse-image-1.0 | art:cover-bottle-v1 | 0 | 0 | 0 | 0 | 1 | 0.010000 |
+| 2026-11-30 14:02:10 | muse-image-1.0 | art:cover-bottle-v2 | 0 | 0 | 0 | 0 | 1 | 0.010000 |
