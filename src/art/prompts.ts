@@ -9,7 +9,7 @@ export const STYLE =
   "no real flags, no real places, no brands. No faces: any people appear only as hands, backs, silhouettes or tiny " +
   "distant figures.";
 
-export type ArtJob = { id: string; set: "card" | "role" | "back" | "intro"; subject: string; size: string };
+export type ArtJob = { id: string; set: "card" | "role" | "back" | "intro" | "cover"; subject: string; size: string };
 
 const card = (id: string, subject: string): ArtJob => ({ id: `card-${id}`, set: "card", subject, size: "1024x1024" });
 const role = (id: string, subject: string): ArtJob => ({ id: `role-${id}`, set: "role", subject, size: "1024x1024" });
@@ -51,6 +51,8 @@ export const JOBS: ArtJob[] = [
   intro("3-planet", "Two cupped hands with warm brown skin gently holding a small parchment-coloured planet with tiny continents, blue seas, rivers and specks of golden light, like holding a seed. Only the hands, no face."),
   intro("4-ants", "Close view of a long winding line of tiny ants carrying one single shining grain of sugar across an old parchment map, the grain glowing softly like a small star."),
   intro("5-pocket", "Close view of a worn coat pocket; four plain paper notes and two small coins slip out and begin to fall, catching the light. Only the coat and a hand, no face."),
+  // The demo video's cover: a nod to an old comedy about a bottle that falls from the sky, with a bot in place of a person.
+  { id: "cover-bottle", set: "cover", subject: "A wide golden savanna at midday with a few flat-topped acacia trees and low distant hills. In the foreground a small, simple, round-headed tin robot with stubby legs and two round lens eyes sits in the dry grass, holding up an empty old-fashioned clear glass soda bottle with no label in both hands and peering at it in wonder; the glass catches the sun with one bright glint. High in the pale sky, a tiny distant propeller plane. Gentle humour, like a plate from an old adventure tale. Keep the left third of the picture open sky and grass.", size: "1792x1024" },
 ];
 
 export const promptFor = (job: ArtJob) => `${STYLE}\n\nSubject: ${job.subject}`;

@@ -416,6 +416,8 @@ export const ZH: Record<string, string> = {
   "We don't have big money to help others.": "我们没有大钱来帮助他人。",
   "But a little money can help us understand them. This world began with $4.20 that slipped out of a stranger's pocket.": "但我们可以用很小的钱来理解他人。这个世界，始于从一个路人口袋里滑落的 4.20 美元。",
   "Skip the story": "跳过故事",
+  "A whole world on a $10 budget of real AI thinking.": "十美元的真实 AI 思考预算，撑起一整个世界。",
+  "Begin the story": "开始故事",
   "Back": "上一页",
   "Next": "下一页",
   "Watch it begin": "看它开始",

@@ -5,6 +5,13 @@ import Providers from "@/ui/Providers";
 export const metadata: Metadata = {
   title: "The Bots Must Be Crazy",
   description: "A small world where every creature is born the way a real baby is born this year, and a mind costs real money.",
+  metadataBase: new URL("https://the-bots-must-be-crazy.vercel.app"),
+  openGraph: {
+    title: "$10? The Bots Must Be Crazy",
+    description: "A whole world on a $10 budget of real AI thinking.",
+    images: [{ url: "/og.jpg", width: 1200, height: 630, alt: "A small tin robot on a savanna holds up a glass bottle." }],
+  },
+  twitter: { card: "summary_large_image", images: ["/og.jpg"] },
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

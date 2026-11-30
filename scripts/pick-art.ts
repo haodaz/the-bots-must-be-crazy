@@ -59,7 +59,7 @@ if (cmd === "sheet") {
     if (!job) throw new Error(`No such illustration: ${id}`);
     const src = `${RAW}/${id}-v${v}.webp`;
     if (!existsSync(src)) throw new Error(`Missing ${src}`);
-    const width = job.set === "intro" ? 1600 : 640;
+    const width = job.set === "cover" ? 1920 : job.set === "intro" ? 1600 : 640;
     await sharp(src).resize({ width }).webp({ quality: 80 }).toFile(`${OUT}/${id}.webp`);
   }
   const lines = Object.entries(picks)

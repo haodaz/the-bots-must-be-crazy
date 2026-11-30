@@ -1,6 +1,6 @@
 "use client";
 
-// The story before the gold falls (five illustrated pages), and a short "where you are, what to do" card
+// The title page (first visit only), the story before the gold falls (five illustrated pages), and a short "where you are, what to do" card
 // for each role the first time it is chosen. Both can be dismissed, and both can be opened again.
 
 import { useEffect, useState } from "react";
@@ -35,6 +35,8 @@ type Page = { art: string; title: string; body: string };
 export function Prologue({ onDone, last }: { onDone: () => void; last: string }) {
   const { t, lang } = useLang();
   const [i, setI] = useState(0);
+  // The title page opens the very first story; a story opened again from the menu starts at its first page.
+  const [cover, setCover] = useState(() => !seen("story"));
   const births = lang === "zh" ? `${(EARTH.totalBirths / 1e8).toFixed(2)} 亿` : `${Math.round(EARTH.totalBirths / 1e6)} million`;
   const pages: Page[] = [
     {
@@ -69,6 +71,13 @@ export function Prologue({ onDone, last }: { onDone: () => void; last: string })
 
   useEffect(() => {
     const key = (e: KeyboardEvent) => {
+      if (cover) {
+        if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          setCover(false);
+        } else if (e.key === "Escape") onDone();
+        return;
+      }
       if (e.key === "ArrowRight" || e.key === "Enter" || e.key === " ") {
         e.preventDefault();
         if (end) onDone();
@@ -78,7 +87,29 @@ export function Prologue({ onDone, last }: { onDone: () => void; last: string })
     };
     window.addEventListener("keydown", key);
     return () => window.removeEventListener("keydown", key);
-  }, [end, onDone]);
+  }, [cover, end, onDone]);
+
+  const name = t("The Bots Must Be Crazy");
+  if (cover)
+    return (
+      <div className="story title-page" role="dialog" aria-label={t("The Bots Must Be Crazy")}>
+        {ART["cover-bottle"] && <img className="title-art" src={ART["cover-bottle"]} alt="" />}
+        <div className="title-veil" />
+        <div className="title-text">
+          <div className="title-ask">$10?</div>
+          <h1>{name.startsWith("The Bots ") ? <>The Bots<br />{name.slice(9)}</> : name}</h1>
+          <p>{t("A whole world on a $10 budget of real AI thinking.")}</p>
+          <div className="btn-row">
+            <button className="pbtn gold" onClick={() => setCover(false)}>
+              {t("Begin the story")}
+            </button>
+            <button className="pbtn" onClick={onDone}>
+              {t("Skip the story")}
+            </button>
+          </div>
+        </div>
+      </div>
+    );
 
   return (
     <div className="story" role="dialog" aria-label={t("The story")}>

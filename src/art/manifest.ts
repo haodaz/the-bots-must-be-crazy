@@ -22,6 +22,7 @@ export const ART: Partial<Record<string, string>> = {
   "card-toCity": "/art/card-toCity.webp", // v1
   "card-trade": "/art/card-trade.webp", // v2
   "card-workHarder": "/art/card-workHarder.webp", // v1
+  "cover-bottle": "/art/cover-bottle.webp", // v2
   "intro-1-born": "/art/intro-1-born.webp", // v1
   "intro-2-doors": "/art/intro-2-doors.webp", // v1
   "intro-3-planet": "/art/intro-3-planet.webp", // v1
